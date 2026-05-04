@@ -62,7 +62,7 @@ class CustomLexer(RegexLexer):
             (r'[{(\[;,]', Punctuation),
             (r'[})\].]', Punctuation),
 
-            (r'(await|break|continue|else|fn|gen|if|in|launch|loop|pub|return|static|yield)\b', Keyword),
+            (r'(asm|await|break|continue|else|fn|gen|if|in|launch|loop|pub|return|static|yield)\b', Keyword),
             (r'(class|for|let|trait|var|use)\b', Keyword.Declaration),
 
             (r'(true|false|null)\b', Keyword.Constant),
