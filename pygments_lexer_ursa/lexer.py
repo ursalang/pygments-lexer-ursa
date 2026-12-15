@@ -62,13 +62,14 @@ class CustomLexer(RegexLexer):
             (r'[{(\[;,]', Punctuation),
             (r'[})\].]', Punctuation),
 
-            (r'(asm|await|break|continue|else|fn|gen|if|in|launch|loop|pub|return|static|yield)\b', Keyword),
-            (r'(class|for|let|trait|var|use)\b', Keyword.Declaration),
+            (r'(asm|await|break|continue|else|fn|gen|if|in|launch|loop|pub|return|yield)\b', Keyword),
+            (r'(for|impl|let|struct|trait|var|use)\b', Keyword.Declaration),
+            (r'(Any|Bool|Fn|List|Map|Null|Num|Str|Struct|Union)\b', Keyword.Type),
 
             (r'(true|false|null)\b', Keyword.Constant),
             (r'(and|or|not)\b', Operator.Word),
 
-            (r'(print|pi|sqrt|exp|log|sin|cos|tan|range)\b', Name.Builtin),
+            (r'(print|write|debug|pi|infinity|sqrt|exp|log|sin|cos|tan|range)\b', Name.Builtin),
 
             # Match stuff like: function() {...}
             (r'([a-zA-Z_?.$][\w?.$]*)(?=\(\) \{)', Name.Other),
