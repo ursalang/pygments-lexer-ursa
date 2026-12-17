@@ -1,0 +1,53 @@
+name: Build release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  source-release:
+    name: Make source release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Check the tag matches the package version
+        run: |
+          version=$(grep '^version' pyproject.toml | grep -o '[0-9.]\+')
+          test "$TAG" = "v$version" || { echo "Tag $TAG does not match version $version in pyproject.toml"; exit 1; }
+      - name: Install Python dependencies
+        run: pip install build
+      - name: Build
+        run: make dist
+      - name: Upload the distribution for the PyPI job
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+      - name: Make the release
+        run: gh release create "$TAG" --title "Release $TAG" dist/*
+
+  pypi-release:
+    name: Publish to PyPI
+    needs: source-release
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Download the distribution
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
