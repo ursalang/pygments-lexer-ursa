@@ -2,7 +2,7 @@
 name = "pygments-lexer-ursa"
 version = "1.0.15"
 description = "Pygments lexer for Ursa"
-license = {text = "MIT"}
+license = "MIT"
 authors = [
     {name = "Reuben Thomas", email = "rrt@sc3d.org"}
 ]
