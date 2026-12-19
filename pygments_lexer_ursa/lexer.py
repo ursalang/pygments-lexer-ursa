@@ -76,6 +76,9 @@ class CustomLexer(RegexLexer):
             # Match stuff like: function() {...}
             (r'([a-zA-Z_?.$][\w?.$]*)(?=\(\) \{)', Name.Other),
 
+            # Raw strings: r"...", r#"..."#, r##"..."## etc.
+            (r'(?s)r(#*)".*?"\1', String.Double),
+
             (URSA_IDENT, Name.Other),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
         ],
