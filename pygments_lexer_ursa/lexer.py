@@ -8,7 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import include, RegexLexer
+from pygments.lexer import bygroups, include, RegexLexer
 from pygments.token import Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Whitespace
 import pygments.unistring as uni
@@ -63,8 +63,10 @@ class CustomLexer(RegexLexer):
             (r'[})\].]', Punctuation),
 
             (r'(asm|await|break|continue|else|fn|gen|if|in|launch|loop|pub|return|yield)\b', Keyword),
+            (r'(struct|trait)(\s+)(' + URSA_IDENT + ')',
+             bygroups(Keyword.Declaration, Whitespace, Name.Class)),
             (r'(for|impl|let|struct|trait|var|use)\b', Keyword.Declaration),
-            (r'(Any|Bool|Fn|List|Map|Null|Num|Str|Struct|Union)\b', Keyword.Type),
+            (r'(Any|Bool|Fn|List|Map|Null|Num|Self|Str|Struct|Union)\b', Keyword.Type),
 
             (r'(true|false|null)\b', Keyword.Constant),
             (r'(and|or|not)\b', Operator.Word),
