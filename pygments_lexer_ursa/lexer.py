@@ -58,15 +58,15 @@ class CustomLexer(RegexLexer):
             (r'(\.[0-9]+|[0-9]+\.[0-9]*|[0-9]+)([eE][-+]?[0-9]+)?', Number.Float),
 
             (r'~|:|\\(?=\n)|'
-             r'<<|>>>?|==?|!=?|:=|(?:<=|>=|[-<>+*%&|^/])', Operator),
+             r'<<|>>>?|=>|==?|!=?|:=|(?:<=|>=|[-<>+*%&|^/])', Operator),
             (r'[{(\[;,]', Punctuation),
             (r'[})\].]', Punctuation),
 
-            (r'(asm|await|break|continue|else|fn|gen|if|in|launch|loop|pub|return|yield)\b', Keyword),
-            (r'(struct|trait)(\s+)(' + URSA_IDENT + ')',
+            (r'(asm|await|break|continue|else|fn|gen|if|in|launch|loop|match|pub|return|yield)\b', Keyword),
+            (r'(enum|struct|trait)(\s+)(' + URSA_IDENT + ')',
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
-            (r'(for|impl|let|struct|trait|var|use)\b', Keyword.Declaration),
-            (r'(Any|Bool|Fn|List|Map|Null|Num|Self|Str|Struct|Union)\b', Keyword.Type),
+            (r'(enum|for|impl|let|struct|trait|var|use)\b', Keyword.Declaration),
+            (r'(Any|Bool|DirValue|Fn|List|Map|Null|Num|Option|Result|Self|Str|Struct|Union)\b', Keyword.Type),
 
             (r'(true|false|null)\b', Keyword.Constant),
             (r'(and|or|not)\b', Operator.Word),
