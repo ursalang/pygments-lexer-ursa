@@ -69,7 +69,7 @@ class CustomLexer(RegexLexer):
             (r'(Any|Bool|DirValue|Fn|List|Map|Null|Num|Option|Result|Self|Str|Struct|Union)\b', Keyword.Type),
 
             (r'(true|false|null)\b', Keyword.Constant),
-            (r'(and|or|not)\b', Operator.Word),
+            (r'(and|is|or|not)\b', Operator.Word),
 
             (r'(print|write|debug|pi|infinity|sqrt|exp|log|sin|cos|tan|range)\b', Name.Builtin),
 
