@@ -66,7 +66,7 @@ class CustomLexer(RegexLexer):
             (r'(enum|struct|trait)(\s+)(' + URSA_IDENT + ')',
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
             (r'(enum|for|impl|let|struct|trait|var|use)\b', Keyword.Declaration),
-            (r'(Any|Bool|DirValue|Fn|Gen|List|Map|Null|Num|Option|Result|Self|Step|Str|Struct|Union)\b', Keyword.Type),
+            (r'(Any|Bool|DirValue|Eq|Fn|Gen|List|Map|Null|Num|Option|Result|Self|Step|Str|Struct|Union)\b', Keyword.Type),
 
             (r'(true|false|null)\b', Keyword.Constant),
             (r'(and|is|or|not)\b', Operator.Word),
