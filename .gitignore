@@ -2,3 +2,4 @@ build/
 dist/
 pygments_lexer_ursa.egg-info/
 venv/
+__pycache__/
