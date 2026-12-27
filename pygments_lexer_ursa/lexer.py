@@ -66,7 +66,7 @@ class CustomLexer(RegexLexer):
             (r'(enum|struct|trait|typealias)(\s+)(' + URSA_IDENT + ')',
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
             (r'(enum|for|impl|let|struct|trait|typealias|var|use)\b', Keyword.Declaration),
-            (r'(Any|Bool|DirValue|Eq|Fn|Gen|List|Map|Num|Option|Result|Self|Step|Str|Void)\b', Keyword.Type),
+            (r'(Any|Bool|Bytes|DirValue|Eq|Fn|Gen|List|Map|Num|Option|Result|Self|Step|Str|Void)\b', Keyword.Type),
 
             (r'(true|false|void)\b', Keyword.Constant),
             (r'(and|is|or|not)\b', Operator.Word),
@@ -78,6 +78,9 @@ class CustomLexer(RegexLexer):
 
             # Raw strings: r"...", r#"..."#, r##"..."## etc.
             (r'(?s)r(#*)".*?"\1', String.Double),
+
+            # Byte strings: b"..."
+            (r'b"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
 
             (URSA_IDENT, Name.Other),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
