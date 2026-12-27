@@ -63,9 +63,9 @@ class CustomLexer(RegexLexer):
             (r'[})\].]', Punctuation),
 
             (r'(asm|await|break|continue|else|fn|gen|if|in|launch|loop|match|pub|return|yield)\b', Keyword),
-            (r'(enum|struct|trait)(\s+)(' + URSA_IDENT + ')',
+            (r'(enum|struct|trait|typealias)(\s+)(' + URSA_IDENT + ')',
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
-            (r'(enum|for|impl|let|struct|trait|var|use)\b', Keyword.Declaration),
+            (r'(enum|for|impl|let|struct|trait|typealias|var|use)\b', Keyword.Declaration),
             (r'(Any|Bool|DirValue|Eq|Fn|Gen|List|Map|Num|Option|Result|Self|Step|Str|Void)\b', Keyword.Type),
 
             (r'(true|false|void)\b', Keyword.Constant),
