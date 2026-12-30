@@ -51,11 +51,10 @@ class CustomLexer(RegexLexer):
             include('commentsandwhitespace'),
 
             # Numeric literals
-            (r'0[bB][01]+n?', Number.Bin),
-            (r'0[oO]?[0-7]+n?', Number.Oct),  # Browsers support "0o7" and "07" (< ES5) notations
-            (r'0[xX][0-9a-fA-F]+n?', Number.Hex),
+            (r'0b[01]+', Number.Bin),
+            (r'0x[0-9a-fA-F]+', Number.Hex),
+            (r'[0-9]*\.[0-9]+(e[-+]?[0-9]+)?|[0-9]+e[-+]?[0-9]+', Number.Float),
             (r'[0-9]+', Number.Integer),
-            (r'(\.[0-9]+|[0-9]+\.[0-9]*|[0-9]+)([eE][-+]?[0-9]+)?', Number.Float),
 
             (r'~|:|\\(?=\n)|'
              r'<<|>>>?|=>|==?|!=?|:=|(?:<=|>=|[-<>+*%&|^/])', Operator),
@@ -66,7 +65,7 @@ class CustomLexer(RegexLexer):
             (r'(enum|struct|trait|typealias)(\s+)(' + URSA_IDENT + ')',
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
             (r'(enum|for|impl|let|struct|trait|typealias|var|use)\b', Keyword.Declaration),
-            (r'(Any|Bool|Bytes|DirValue|Eq|Fn|Gen|List|Map|Num|Option|Result|Self|Step|Str|Void)\b', Keyword.Type),
+            (r'(Any|Bool|Bytes|DirValue|Eq|Float|Fn|Gen|List|Map|Num|Option|Result|Self|Step|Str|Void)\b', Keyword.Type),
 
             (r'(true|false|void)\b', Keyword.Constant),
             (r'(and|is|or|not)\b', Operator.Word),
