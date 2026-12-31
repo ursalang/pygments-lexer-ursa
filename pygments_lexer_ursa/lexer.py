@@ -53,6 +53,7 @@ class CustomLexer(RegexLexer):
             # Numeric literals
             (r'0b[01]+', Number.Bin),
             (r'0x[0-9a-fA-F]+', Number.Hex),
+            (r'([0-9]*\.)?[0-9]+(e[-+]?[0-9]+)?i\b', Number),
             (r'[0-9]*\.[0-9]+(e[-+]?[0-9]+)?|[0-9]+e[-+]?[0-9]+', Number.Float),
             (r'[0-9]+', Number.Integer),
 
@@ -65,7 +66,7 @@ class CustomLexer(RegexLexer):
             (r'(enum|struct|trait|typealias)(\s+)(' + URSA_IDENT + ')',
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
             (r'(enum|for|impl|let|struct|trait|typealias|var|use)\b', Keyword.Declaration),
-            (r'(Any|Bool|Bytes|DirValue|Eq|Float32|Float|Fn|Gen|Int8|Int16|Int32|Int64|List|Map|Num|Option|Result|Self|Step|Str|UInt8|UInt16|UInt32|UInt64|Void)\b', Keyword.Type),
+            (r'(Any|Arith|Bool|Bytes|Complex|DirValue|Eq|Float32|Float|Fn|Gen|Int8|Int16|Int32|Int64|List|Map|Num|Option|Result|Self|Step|Str|UInt8|UInt16|UInt32|UInt64|Void)\b', Keyword.Type),
 
             (r'(true|false|void)\b', Keyword.Constant),
             (r'(and|is|or|not)\b', Operator.Word),
