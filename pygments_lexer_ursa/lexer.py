@@ -70,7 +70,7 @@ class CustomLexer(RegexLexer):
             (r'(true|false|void)\b', Keyword.Constant),
             (r'(and|is|or|not)\b', Operator.Word),
 
-            (r'(print|write|debug|pi|infinity|sqrt|exp|log|sin|cos|tan|range)\b', Name.Builtin),
+            (r'(print|write|debug|pi|infinity|sqrt|exp|log|sin|cos|tan|range|repeat|lines|readLine|readAll|random|randomInt|randomSeed)\b', Name.Builtin),
 
             # Match stuff like: function() {...}
             (r'([a-zA-Z_?.$][\w?.$]*)(?=\(\) \{)', Name.Other),
